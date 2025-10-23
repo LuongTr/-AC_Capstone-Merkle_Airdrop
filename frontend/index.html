@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🌳 Merkle Airdrop Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🌳 Merkle Airdrop</h1>
+    <button id="connectBtn">Connect Wallet</button>
+    <button id="disconnectBtn" style="display:none;">Disconnect</button>
+
+
+    <div id="userPanel" class="panel" style="display:none;">
+      <p><strong>Address:</strong> <span id="userAddress">-</span></p>
+      <p><strong>Claimable:</strong> <span id="claimAmount">-</span> MTK</p>
+      <p><strong>Status:</strong> <span id="claimStatus">Not connected</span></p>
+      <button id="claimBtn">Claim</button>
+    </div>
+
+    <div id="adminPanel" class="panel" style="display:none;">
+      <h3>Admin Panel</h3>
+      <p><strong>Contract balance:</strong> <span id="contractBalance">-</span></p>
+
+      <div style="margin-top: 10px;">
+        <input id="withdrawAmount" type="number" placeholder="Enter amount to withdraw" style="padding: 8px; width: 70%; border-radius: 6px; border: 1px solid #ccc;">
+        <button id="withdrawBtn">Withdraw</button>
+      </div>
+
+      <button id="refreshBtn" style="margin-top: 10px;">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.6.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
