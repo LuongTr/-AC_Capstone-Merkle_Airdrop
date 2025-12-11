@@ -21,15 +21,20 @@
 
     <div id="adminPanel" class="panel" style="display:none;">
       <h3>Admin Panel</h3>
-      <p><strong>Contract balance:</strong> <span id="contractBalance">-</span></p>
+      
+      <p><strong>Admin wallet balance:</strong> <span id="contractBalance">-</span> MTK</p>
+      <p><strong>Contract balance:</strong> <span id="ownerBalance">-</span> MTK</p>
 
       <div style="margin-top: 10px;">
-        <input id="withdrawAmount" type="number" placeholder="Enter amount to withdraw" style="padding: 8px; width: 70%; border-radius: 6px; border: 1px solid #ccc;">
+        <input id="withdrawAmount" type="number" placeholder="Enter amount to withdraw" 
+              style="padding: 8px; width: 65%; border-radius: 6px; border: 1px solid #ccc;">
+        <!-- <button id="maxBtn">Max</button> -->
         <button id="withdrawBtn">Withdraw</button>
       </div>
 
-      <button id="refreshBtn" style="margin-top: 10px;">🔄 Refresh</button>
+      <!-- <button id="refreshBtn" style="margin-top: 10px;">🔄 Refresh</button> -->
     </div>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.6.2/dist/ethers.umd.min.js"></script>

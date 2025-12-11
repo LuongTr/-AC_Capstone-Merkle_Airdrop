@@ -1,20 +1,60 @@
-const contractAddress = "0x091c691481A977AC4f5de2Cda7A166a5a9FbB249";
+const contractAddress = "0x44aB775ba5D9bC7A9bC3FEBD2948223d36Bfe914";
 const tokenAddress = "0xE740A7B1a906596309de952e7176Fa05A76c7673";
 
 const abi = [
-  { "inputs": [{ "internalType": "address", "name": "_token", "type": "address" },
-               { "internalType": "bytes32", "name": "_root", "type": "bytes32" }],
-    "stateMutability": "nonpayable", "type": "constructor" },
-  { "inputs": [], "name": "owner", "outputs": [{ "internalType": "address", "name": "", "type": "address" }], "stateMutability": "view", "type": "function" },
-  { "inputs": [], "name": "token", "outputs": [{ "internalType": "address", "name": "", "type": "address" }], "stateMutability": "view", "type": "function" },
-  { "inputs": [], "name": "merkleRoot", "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }], "stateMutability": "view", "type": "function" },
-  { "inputs": [{ "internalType": "address", "name": "", "type": "address" }],
-    "name": "hasClaimed", "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }], "stateMutability": "view", "type": "function" },
-  { "inputs": [{ "internalType": "uint256", "name": "amount", "type": "uint256" },
-               { "internalType": "bytes32[]", "name": "proof", "type": "bytes32[]" }],
-    "name": "claim", "outputs": [], "stateMutability": "nonpayable", "type": "function" },
-  { "inputs": [{ "internalType": "uint256", "name": "amount", "type": "uint256" }],
-    "name": "withdrawToken", "outputs": [], "stateMutability": "nonpayable", "type": "function" }
+  {
+    inputs: [
+      { internalType: "address", name: "_token", type: "address" },
+      { internalType: "bytes32", name: "_root", type: "bytes32" },
+    ],
+    stateMutability: "nonpayable",
+    type: "constructor",
+  },
+  {
+    inputs: [],
+    name: "owner",
+    outputs: [{ internalType: "address", name: "", type: "address" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "token",
+    outputs: [{ internalType: "address", name: "", type: "address" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [],
+    name: "merkleRoot",
+    outputs: [{ internalType: "bytes32", name: "", type: "bytes32" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "address", name: "", type: "address" }],
+    name: "hasClaimed",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "uint256", name: "amount", type: "uint256" },
+      { internalType: "bytes32[]", name: "proof", type: "bytes32[]" },
+    ],
+    name: "claim",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
+    name: "withdrawToken",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
 ];
 
 let provider, signer, contract, userAddr, ownerAddr, proofsData;
@@ -51,10 +91,8 @@ async function connectWallet() {
 
 async function loadProofAndClaim() {
   try {
-    proofsData = await fetch("../scripts/proofs.json").then(res => res.json());
-    const userProof = proofsData.proofs.find(
-      p => p.address.toLowerCase() === userAddr.toLowerCase()
-    );
+    proofsData = await fetch("../scripts/proofs.json").then((res) => res.json());
+    const userProof = proofsData.proofs.find((p) => p.address.toLowerCase() === userAddr.toLowerCase());
 
     const claimBtn = document.getElementById("claimBtn");
 
@@ -89,9 +127,16 @@ async function loadProofAndClaim() {
 }
 
 async function updateContractBalance() {
-  const token = new ethers.Contract(tokenAddress, ["function balanceOf(address) view returns (uint256)"], provider);
-  const bal = await token.balanceOf(contractAddress);
-  document.getElementById("contractBalance").textContent = ethers.formatEther(bal) + " MTK";
+  try {
+    const token = new ethers.Contract(tokenAddress, ["function balanceOf(address) view returns (uint256)"], provider);
+
+    const [contractBal, ownerBal] = await Promise.all([token.balanceOf(contractAddress), token.balanceOf(ownerAddr)]);
+
+    document.getElementById("contractBalance").textContent = ethers.formatEther(contractBal);
+    document.getElementById("ownerBalance").textContent = ethers.formatEther(ownerBal);
+  } catch (err) {
+    console.error("Error updating balances:", err);
+  }
 }
 
 document.getElementById("withdrawBtn").onclick = async () => {

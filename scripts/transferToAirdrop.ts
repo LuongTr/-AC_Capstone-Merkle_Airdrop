@@ -7,7 +7,7 @@ async function main() {
   const airdropAddress = process.env.AIRDROP_ADDRESS;
 
   if (!tokenAddress || !airdropAddress) {
-    throw new Error("⚠️ Missing AIRDROP_TOKEN or AIRDROP_ADDRESS in .env");
+    throw new Error("Missing AIRDROP_TOKEN or AIRDROP_ADDRESS in .env");
   }
 
   const [deployer] = await ethers.getSigners();
@@ -21,15 +21,15 @@ async function main() {
 
   // Gửi token sang contract Airdrop
   const amount = ethers.parseEther("1000"); // 1000 token
-  console.log(`🚀 Transferring ${ethers.formatEther(amount)} tokens to Airdrop...`);
+  console.log(`Transferring ${ethers.formatEther(amount)} tokens to Airdrop...`);
 
   const tx = await token.transfer(airdropAddress, amount);
   await tx.wait();
 
-  console.log("✅ Transfer completed!");
+  console.log("Transfer completed!");
 }
 
 main().catch((error) => {
-  console.error("❌ Transfer failed:", error);
+  console.error("Transfer failed:", error);
   process.exitCode = 1;
 });

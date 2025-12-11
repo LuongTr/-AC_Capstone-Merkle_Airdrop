@@ -8,7 +8,7 @@ async function main() {
   const merkleRoot = process.env.MERKLE_ROOT;
 
   if (!tokenAddress || !merkleRoot) {
-    throw new Error("⚠️ Missing AIRDROP_TOKEN or MERKLE_ROOT in .env");
+    throw new Error("Missing AIRDROP_TOKEN or MERKLE_ROOT in .env");
   }
 
   console.log("🚀 Deploying MerkleAirdrop...");
@@ -25,16 +25,16 @@ async function main() {
   await airdrop.waitForDeployment();
 
   const deployedAddress = await airdrop.getAddress();
-  console.log("✅ MerkleAirdrop deployed at:", deployedAddress);
+  console.log("MerkleAirdrop deployed at:", deployedAddress);
 
   // ====== Gợi ý verify contract ======
-  console.log("\n👉 Verify command:");
+  console.log("\nVerify command:");
   console.log(
     `npx hardhat verify --network sepolia ${deployedAddress} ${tokenAddress} ${merkleRoot}`
   );
 }
 
 main().catch((error) => {
-  console.error("❌ Deploy failed:", error);
+  console.error("Deploy failed:", error);
   process.exitCode = 1;
 });

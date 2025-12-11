@@ -7,7 +7,7 @@ const deployAirdrop: DeployFunction = async (hre: HardhatRuntimeEnvironment) => 
   const { deploy } = deployments;
   const { deployer } = await getNamedAccounts();
 
-  const tokenAddress = process.env.AIRDROP_TOKEN; // <-- thay bằng token thật
+  const tokenAddress = process.env.AIRDROP_TOKEN;
   const merkleRoot = proofs.root;
 
   console.log("Deploying MerkleAirdrop...");

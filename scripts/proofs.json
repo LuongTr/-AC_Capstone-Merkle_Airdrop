@@ -1,12 +1,13 @@
 {
-  "root": "0x83fd4a21187d1689e18873dd95a2c1e134dd5ac21271b9ab314c2bca9babf90a",
+  "root": "0x9235344199ffccadd8a6ad86b5bf4007eed252f7a90b9e4465e896be2822db4f",
   "proofs": [
     {
       "address": "0xC568b21DeF10a89622440218b8E76e4750899f43",
       "amount": "100",
       "proof": [
         "0x532d6fa6449a3f56e4e4a5594c32ed9b633df45061eb2c9aed2a03a5ccbe9e04",
-        "0xd04a3b178c66d55b3c435cb68a9612f093b5c52e2c145a6d5d36c2b8784fb331"
+        "0xd04a3b178c66d55b3c435cb68a9612f093b5c52e2c145a6d5d36c2b8784fb331",
+        "0x93e2bcd9ab0c9c031e4bbc1da609a1739ebbb3269dc4cd4ce4a7f07f89eda40b"
       ]
     },
     {
@@ -14,7 +15,8 @@
       "amount": "100",
       "proof": [
         "0x65e46f7e841bab84a0e22005c02acba325a40015644052d2c28f75f58c73e886",
-        "0xd04a3b178c66d55b3c435cb68a9612f093b5c52e2c145a6d5d36c2b8784fb331"
+        "0xd04a3b178c66d55b3c435cb68a9612f093b5c52e2c145a6d5d36c2b8784fb331",
+        "0x93e2bcd9ab0c9c031e4bbc1da609a1739ebbb3269dc4cd4ce4a7f07f89eda40b"
       ]
     },
     {
@@ -22,7 +24,8 @@
       "amount": "200",
       "proof": [
         "0x8631607874a5ece4686bd48c6e509eddc93b5583cae8401cdf5e641320311a34",
-        "0x1a68196d347ab0fed56cae2e3266c337dbf7bfb8f1473096ac42e4185911a728"
+        "0x1a68196d347ab0fed56cae2e3266c337dbf7bfb8f1473096ac42e4185911a728",
+        "0x93e2bcd9ab0c9c031e4bbc1da609a1739ebbb3269dc4cd4ce4a7f07f89eda40b"
       ]
     },
     {
@@ -30,7 +33,15 @@
       "amount": "75",
       "proof": [
         "0x5261b04fb296e839c156a2396ad2403cb6d04c0f94d22dc10f61182006d232fc",
-        "0x1a68196d347ab0fed56cae2e3266c337dbf7bfb8f1473096ac42e4185911a728"
+        "0x1a68196d347ab0fed56cae2e3266c337dbf7bfb8f1473096ac42e4185911a728",
+        "0x93e2bcd9ab0c9c031e4bbc1da609a1739ebbb3269dc4cd4ce4a7f07f89eda40b"
+      ]
+    },
+    {
+      "address": "0x96D7C6Af7912A390B24a0B8D8F5c8A617236f281",
+      "amount": "200",
+      "proof": [
+        "0x83fd4a21187d1689e18873dd95a2c1e134dd5ac21271b9ab314c2bca9babf90a"
       ]
     }
   ]
